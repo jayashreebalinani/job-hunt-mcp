@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jobhunt.daily</string>
+
+    <!-- Use the venv's python so the right packages are loaded -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/thejeshchowdary/Desktop/FDE/job-hunt-copilot/venv/bin/python</string>
+        <string>/Users/thejeshchowdary/Desktop/FDE/job-hunt-copilot/daily_run.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/thejeshchowdary/Desktop/FDE/job-hunt-copilot</string>
+
+    <!-- Every day at 10:00. If the Mac is asleep, it runs when it wakes. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>10</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <!-- Catches crashes before logging starts; normal output goes to logs/daily_<date>.log -->
+    <key>StandardOutPath</key>
+    <string>/Users/thejeshchowdary/Desktop/FDE/job-hunt-copilot/logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/thejeshchowdary/Desktop/FDE/job-hunt-copilot/logs/launchd.err.log</string>
+</dict>
+</plist>
